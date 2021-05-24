@@ -4,23 +4,6 @@ Welcome to the snippets wiki!
 from Queue import Queue
 from threading import Thread
 
-class QThread( object ):
-    all_threads = []
-
-    def __init__( self, target ):
-        self.queue = Queue()
-        self.thread = Thread(target=target, kwargs={ queue: self.queue })
-        self.thread.daemon = True
-
-    def start( self ):
-        self.thread.start()
-        QThread.all_threads.append( self.thread )
-
-    def stop( self ):
-        try:
-            QThread.all_threads.remove( self.thread )
-        except ValueError:
-            pass
 
 class SAConnection( object ):
     classes = {}
